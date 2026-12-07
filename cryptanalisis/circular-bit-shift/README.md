@@ -1,4 +1,4 @@
-# Circular Bit Shift (`circular_bit_shift.py`)
+# Circular Bit Shift
 
 A Python utility for analyzing and decoding 8-bit binary sequences using circular bit rotations (`ROL` / `ROR`), supporting single-byte blocks, multi-byte blocks (e.g., 64-bit chunks), or the entire continuous bitstream.
 
