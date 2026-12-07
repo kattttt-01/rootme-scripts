@@ -26,19 +26,19 @@ def rotate_bits(bit_str: str, shift: int, direction: str) -> str:
         return bit_str[k:] + bit_str[:k]
     if direction == "right":
         return bit_str[-k:] + bit_str[:-k]
-    raise ValueError("La dirección debe ser 'left' o 'right'")
+    raise ValueError("Direction must be 'left' or 'right'.")
 
 
 def circular_bit_shift(
     raw_input: str,
-    direction: str = "left",   # "left" (ROL) o "right" (ROR)
-    block_bytes: int = 8,      # 1 = 8 bits, 8 = 64 bits, 0 = flujo completo
-    mode: str = "fixed",       # "fixed" o "incremental"
-    shift_bits: int = 5,       # nº de bits en modo fijo (o inicio en incremental)
-) -> dict:
+    direction: str = "left",   # "left" (ROL) or "right" (ROR)
+    block_bytes: int = 8,      # 1 = 8-bit, 8 = 64-bit, 0 = full stream
+    mode: str = "fixed",       # "fixed" or "incremental"
+    shift_bits: int = 5,       # number of bits in fixed mode (or start offset in incremental)
+) -> dict[str, str]:
     bytes_list = parse_bytes(raw_input)
     if not bytes_list:
-        raise ValueError("No se encontraron bytes válidos de 8 bits.")
+        raise ValueError("No valid 8-bit bytes were found.")
 
     chunk_size = len(bytes_list) if block_bytes <= 0 else block_bytes
     out_bytes = []
@@ -64,13 +64,16 @@ def circular_bit_shift(
 
 
 if __name__ == "__main__":
-    entrada = input("Cadena de bytes (8 bits por byte): ")
-    direccion = input("Dirección [left/right] (defecto left): ").strip().lower() or "left"
-    bloque = int(input("Tamaño de bloque en bytes [1=8b, 8=64b, 0=todo] (defecto 8): ") or 8)
-    modo = input("Regla [fixed/incremental] (defecto fixed): ").strip().lower() or "fixed"
-    bits = int(input("Número de bits (o inicio si es incremental) (defecto 5): ") or 5)
+    raw_input = input("Binary input (8 bits per byte): ")
+    direction = input("Direction [left/right] (default left): ").strip().lower() or "left"
+    block_bytes = int(input("Block size in bytes [1=8-bit, 8=64-bit, 0=full stream] (default 8): ") or 8)
+    mode = input("Shift rule [fixed/incremental] (default fixed): ").strip().lower() or "fixed"
+    shift_bits = int(input("Shift bits (or start offset if incremental) (default 5): ") or 5)
 
-    res = circular_bit_shift(entrada, direccion, bloque, modo, bits)
+    result = circular_bit_shift(raw_input, direction, block_bytes, mode, shift_bits)
+    print("\n--- ASCII ---\n", result["ascii"])
+    print("\n--- HEX ---\n", result["hex"])
+    print("\n--- BINARY ---\n", result["binary"])
     print("\n--- ASCII ---\n", res["ascii"])
     print("\n--- HEX ---\n", res["hex"])
     print("\n--- BINARIO ---\n", res["binary"])
