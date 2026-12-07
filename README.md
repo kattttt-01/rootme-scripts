@@ -8,8 +8,8 @@ challenge solutions.
 
 | Folder | Related challenge | Description |
 |--------|-------------------|-------------|
-| [caesar-variants](./caesar-variants) | [Monoalphabetic substitution - Caesar](https://www.root-me.org/en/Challenges/Cryptanalysis/Monoalphabetic-substitution-Caesar) | Auto-detection of Caesar-style ciphers using IoC and chi-squared scoring |
-| [circular-bit-shift](./circular-bit-shift) | [Circular Bit Shift](https://www.root-me.org/en/Challenges/Cryptanalysis/Circular-Bit-Shift) | Bitwise circular rotation (`ROL`/`ROR`) decoder supporting custom block sizes (8-bit, 64-bit, full stream) and fixed/incremental shift rules |
+| [caesar-variants] | [Monoalphabetic substitution - Caesar](https://www.root-me.org/en/Challenges/Cryptanalysis/Monoalphabetic-substitution-Caesar) | Auto-detection of Caesar-style ciphers using IoC and chi-squared scoring |
+| [circular-bit-shift] | [Circular Bit Shift](https://www.root-me.org/en/Challenges/Cryptanalysis/Circular-Bit-Shift) | Bitwise circular rotation (`ROL`/`ROR`) decoder supporting custom block sizes (8-bit, 64-bit, full stream) and fixed/incremental shift rules |
 
 ## About the challenge links
 
