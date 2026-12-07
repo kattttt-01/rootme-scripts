@@ -1,19 +1,3 @@
-#!/usr/bin/env python3
-"""Caesar-variant auto-detection.
-
-Tries several Caesar-style modes and picks the most plausible plaintext using
-a chi-squared test against letter frequencies (EN / ES / FR).
-
-Modes:
-  fixed     same shift for every letter
-  per_char  shift changes by `step` after every letter
-  per_word  shift changes by `step` after every word
-  per_line  shift changes by `step` after every line
-
-Usage:
-  python caesar_autodetect.py cipher.txt
-  cat cipher.txt | python caesar_autodetect.py -n 5
-"""
 import argparse
 import re
 import sys
