@@ -120,8 +120,4 @@ Contributions and suggestions are welcome: feel free to open an issue.
 - Initial release.
  
 ## Disclaimer
- 
-For educational purposes and CTFs only. Please do not publish solutions or flags of active challenges.
- 
-
 For educational purposes and CTFs only.
